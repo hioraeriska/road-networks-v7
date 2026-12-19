@@ -2,6 +2,9 @@ import os
 from _heapq import heappush, heappop
 
 
+_WS_TO_COMMA = bytes.maketrans(b' \n', b',,')
+
+
 class _Ctx:
     object_hook = None
     object_pairs_hook = None
@@ -24,7 +27,7 @@ def solve():
         import sys
         data = sys.stdin.buffer.read()
         outpath = None
-    t = data.translate(bytes.maketrans(b' \n', b',,'))
+    t = data.translate(_WS_TO_COMMA)
     if t[-1:] == b',':
         t = t[:-1]
     try:
